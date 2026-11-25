@@ -6341,4 +6341,8 @@ This makes @code{runtest} exit.  Abbreviation: @kbd{q}.
 @c  LocalWords:  POSIX KFAIL KPASS XFAIL XPASS hostname multitable gfortran api
 @c  LocalWords:  boolean subcommand testcase eval rustc executables perror gdb
 @c  LocalWords:  interprocess lookahead XPASSED XFAILED printf TestState init
-@c  LocalWords:  proc
+@c  LocalWords:  proc dvi dejagnu LocalWords
+
+@c Local Variables:
+@c compile-command: "make dejagnu.info dejagnu.dvi"
+@c End:
