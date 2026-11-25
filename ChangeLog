@@ -3,6 +3,17 @@
 	* doc/dejagnu.texi: Add Emacs local variable block setting
 	compile-command to "make dejagnu.info dejagnu.dvi" for ease of
 	checking the manual during development.
+	(Adding a new board): Adjust example to prevent lines from
+	overflowing (and being truncated) in Texinfo DVI output.
+	(Remote host testing): Likewise; these lines ran right off the
+	page before the shell line-continuation was added.
+	(Local configuration file): Likewise.
+	(Board file values): Adjust table column widths to improve Texinfo
+	DVI output.  Also clean up some minor formatting and typos.
+	(Adding a new tool): Clarify that the sample Makefile.in is only
+	needed if GNU Automake is not used.  Also remove example support
+	for the obsolete unified Cygnus tree layout, wrap long lines, and
+	adjust some wording to make the text fit the page.
 
 2026-11-21  Jacob Bachmeyer  <jcb@gnu.org>
 
