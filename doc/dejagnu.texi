@@ -3688,15 +3688,48 @@ first looks for a board-specific version, then a protocol-specific
 version, and finally @code{call_remote} will call
 @code{standard_$proc}.
 
+This is mostly an internal procedure, although it is documented.  The
+precise behavior of this procedure is subject to change.  Testsuites
+should call the various @code{remote_*} procedures.
+
 @quotation
 @t{@b{call_remote} @i{type} @i{proc} @i{dest} @i{args}}
 @end quotation
 
 @table @asis
-@item @code{proc}
-@item @code{dest}
-@item @code{args}
+@item @code{type}
+Flag string:
+@table @asis
+@item @code{raw}
+Skip the high-level protocol in the search.
+@item @code{""} or null
+Perform the full search.
 @end table
+The full search is also default if any other value is given for
+@code{type}, but this is deprecated and only the above values are
+supported.
+@item @code{proc}
+Name of operation to perform at destination.
+@item @code{dest}
+Destination board.
+@item @code{args}
+Arguments for dispatched call.
+@end table
+
+The search uses several @code{board_info} keys:  (in order)
+@table @code
+@item generic_name
+@item protocol
+High-level protocol.  If both keys exist, only @code{protocol} is used.
+@item file_transfer
+File transfer protocol.
+@item connect
+Command protocol.
+@end table
+
+For most operations, only the first procedure found is called, but
+@code{open} and @code{close} will additionally call the
+@code{file_transfer} procedure if one is designated.
 
 @node check_for_board_status procedure, file_on_build procedure, call_remote procedure, Procedures For Remote Communication
 @subsubheading check_for_board_status Procedure
@@ -6357,6 +6390,7 @@ This makes @code{runtest} exit.  Abbreviation: @kbd{q}.
 @c  LocalWords:  boolean subcommand testcase eval rustc executables perror gdb
 @c  LocalWords:  interprocess lookahead XPASSED XFAILED printf TestState init
 @c  LocalWords:  proc dvi dejagnu LocalWords Automake Autoconf
+@c  LocalWords:  testsuites
 
 @c Local Variables:
 @c compile-command: "make dejagnu.info dejagnu.dvi"
