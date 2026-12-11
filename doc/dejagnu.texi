@@ -3966,13 +3966,22 @@ The operations actually supported vary by destination.
 @subsubheading remote_ld Procedure
 @findex remote_ld
 
+Load the supplied program into the target.  This procedure supports
+low-level targets that lack a filesystem and can only hold one program
+at a time.  The return value is @code{1} if the program is
+successfully loaded, and @code{0} if an error occurred.
+
 @quotation
 @t{@b{remote_ld} @i{dest} @i{prog}}
 @end quotation
 
 @table @asis
 @item @code{dest}
+Name of the node to load the program on.
+
 @item @code{prog}
+Program to load.  This argument names a local file that holds the
+program to be loaded on the target.
 @end table
 
 @node remote_load procedure, remote_open procedure, remote_ld procedure, Procedures For Remote Communication
@@ -4218,13 +4227,19 @@ on failure.
 @subsubheading remote_send Procedure
 @findex remote_send
 
+Provide text to a target as ordinary input.  The return value is an
+empty string if the operation is successful and a description of the
+error if an error occurs.
+
 @quotation
 @t{@b{remote_send} @i{dest} @i{string}}
 @end quotation
 
 @table @asis
 @item @code{dest}
+The destination.
 @item @code{string}
+The text to be sent to the destination.
 @end table
 
 @node remote_spawn procedure, remote_swap_conn procedure, remote_send procedure, Procedures For Remote Communication
@@ -4272,27 +4287,41 @@ Returns @code{pass} or @code{fail}.
 @subsubheading remote_transmit Procedure
 @findex remote_transmit
 
+Provide the contents of a local file to a target as ordinary input.
+As of this writing, the return values are inconsistent.
+
 @quotation
 @t{@b{remote_transmit} @i{dest} @i{file}}
 @end quotation
 
 @table @asis
 @item @code{dest}
+The destination.
 @item @code{file}
+The name of the local file containing text to be sent to the
+destination.
 @end table
 
 @node remote_upload procedure, remote_wait procedure, remote_transmit procedure, Procedures For Remote Communication
 @subsubheading remote_upload Procedure
 @findex remote_upload
 
+Upload a file from a remote node to the build host.  This procedure
+returns either an empty string (indicating failure) or the name of the
+file on this machine.
+
 @quotation
-@t{@b{remote_upload} @i{dest} @i{srcfile} @i{arg}}
+@t{@b{remote_upload} @i{dest} @i{srcfile} ?@i{destfile}?}
 @end quotation
 
 @table @asis
 @item @code{dest}
+Target machine name.
 @item @code{srcfile}
-@item @code{arg}
+File name on the target.
+@item @code{destfile}
+File name to use on the build host.  Defaults to the source file name
+in the current directory if omitted.
 @end table
 
 @node remote_wait procedure, standard_close procedure, remote_upload procedure, Procedures For Remote Communication
@@ -6389,8 +6418,8 @@ This makes @code{runtest} exit.  Abbreviation: @kbd{q}.
 @c  LocalWords:  POSIX KFAIL KPASS XFAIL XPASS hostname multitable gfortran api
 @c  LocalWords:  boolean subcommand testcase eval rustc executables perror gdb
 @c  LocalWords:  interprocess lookahead XPASSED XFAILED printf TestState init
-@c  LocalWords:  proc dvi dejagnu LocalWords Automake Autoconf
-@c  LocalWords:  testsuites
+@c  LocalWords:  proc dvi dejagnu LocalWords Automake Autoconf dest
+@c  LocalWords:  testsuites srcfile destfile
 
 @c Local Variables:
 @c compile-command: "make dejagnu.info dejagnu.dvi"

@@ -1,3 +1,10 @@
+2026-12-10  Jacob Bachmeyer  <jcb@gnu.org>
+
+	* doc/dejagnu.texi (remote_ld procedure): Document.
+	(remote_send procedure): Document.
+	(remote_transmit procedure): Document.
+	(remote_upload procedure): Document.
+
 2026-12-03  Jacob Bachmeyer  <jcb@gnu.org>
 
 	* doc/dejagnu.texi (call_remote procedure): Expand documentation.
